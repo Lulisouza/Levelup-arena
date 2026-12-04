@@ -1,0 +1,271 @@
+
+/* FONTES */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+/* VARIÁVEIS */
+:root {
+    --preto: #000000;
+    --laranja: #ff6a00;
+    --branco: #ffffff;
+    --cinza: #111111;
+    --borda: #333333;
+
+    --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
+    --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: var(--laranja);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* CABEÇALHO */
+.header {
+    width: 100%;
+    min-height: 90px;
+    background: var(--cinza);
+    border-bottom: 2px solid var(--laranja);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+/* LOGO */
+.logo {
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--branco);
+}
+
+.logo:hover {
+    color: var(--laranja);
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--branco);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .ativo {
+    color: var(--laranja);
+}
+
+/* CONTAINER */
+.container {
+    width: min(100% - 2rem, 1100px);
+    margin: 40px auto;
+}
+
+/* INTRODUÇÃO */
+.intro {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px 15px;
+}
+
+.intro h1 {
+    color: var(--laranja);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #cccccc;
+    font-size: 17px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* TÍTULOS DOS PLANOS */
+.container > h1 {
+    color: var(--laranja);
+    font-size: 32px;
+    margin-top: 45px;
+}
+
+.container > h2 {
+    color: var(--branco);
+    font-size: 22px;
+    margin: 10px 0 20px;
+}
+
+/* CARDS */
+.card {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+
+    background: var(--cinza);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 25px;
+    margin-bottom: 40px;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--laranja);
+    transform: translateY(-4px);
+}
+
+/* IMAGEM DOS CARDS */
+.card img {
+    width: 40%;
+    min-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #222222;
+}
+
+/* CONTEÚDO DOS CARDS */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.card-body h3 {
+    color: var(--laranja);
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.card-body ul {
+    padding-left: 22px;
+    color: #dddddd;
+}
+
+.card-body li {
+    margin-bottom: 6px;
+}
+
+/* BOTÃO */
+.botao {
+    display: inline-block;
+    padding: 12px 25px;
+
+    background: var(--laranja);
+    color: var(--preto);
+
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 15px;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: var(--branco);
+    transform: scale(1.04);
+}
+
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+
+    .card {
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .container > h1 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+.preco {
+    color: #ff6a00;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.card .botao {
+    display: inline-block;
+    margin: 5px 5px 5px 0;
+    text-align: center;
+}
