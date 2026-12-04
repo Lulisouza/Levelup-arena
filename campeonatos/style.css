@@ -162,3 +162,89 @@ img {
     margin-top: 30px;
     color: #000000;
 }
+
+.sisiu {
+  color:#000000;
+  padding: 60px;
+}
+
+.comoparticipar {
+  background-color: #CBC3E3;
+}
+
+#sisiudesc {
+  color:#333333;
+  margin-top: 10px;
+}
+
+
+/* COMO PARTICIPAR */
+
+.comoparticipar {
+    background-color: #CBC3E3;
+    padding: 40px 0;
+}
+
+.sisiu {
+    color: #000000;
+    padding: 20px 40px;
+}
+
+#sisiudesc {
+    color: #333333;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.etapas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 20px 40px;
+}
+
+.etapa {
+    border-top: 4px solid #A83D70;
+    padding-top: 20px;
+}
+
+.etapa span {
+    display: block;
+    color: #A83D70;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.etapa h2 {
+    color: #171323;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.etapa p {
+    color: #696477;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .etapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .etapas {
+        grid-template-columns: 1fr;
+    }
+}
+
+.regrasss {
+  background-color:#696477
+}
