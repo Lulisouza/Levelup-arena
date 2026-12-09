@@ -125,11 +125,20 @@ img {
     margin: 10px 0 20px;
 }
 
+/* ORGANIZAÇÃO DOS 3 CARDS */
+.planos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
 /* CARDS */
 .card {
     display: flex;
+    flex-direction: column;
     align-items: stretch;
-    gap: 25px;
+    gap: 20px;
 
     background: var(--cinza);
     border: 1px solid var(--borda);
@@ -148,8 +157,9 @@ img {
 
 /* IMAGEM DOS CARDS */
 .card img {
-    width: 40%;
-    min-height: 250px;
+    width: 100%;
+    min-height: 200px;
+    height: 200px;
     object-fit: cover;
     border-radius: 8px;
     background: #222222;
@@ -199,7 +209,28 @@ img {
     transform: scale(1.04);
 }
 
+/* PREÇO */
+.preco {
+    color: #ff6a00;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
 
+.card .botao {
+    display: inline-block;
+    margin: 5px 5px 5px 0;
+    text-align: center;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .planos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
 @media (max-width: 768px) {
 
     .header {
@@ -217,8 +248,8 @@ img {
         font-size: 32px;
     }
 
-    .card {
-        flex-direction: column;
+    .planos {
+        grid-template-columns: 1fr;
     }
 
     .card img {
@@ -231,6 +262,7 @@ img {
     }
 }
 
+/* CELULARES PEQUENOS */
 @media (max-width: 480px) {
 
     .logo {
@@ -256,16 +288,4 @@ img {
     .card {
         padding: 18px;
     }
-}
-.preco {
-    color: #ff6a00;
-    font-size: 20px;
-    font-weight: bold;
-    margin: 15px 0;
-}
-
-.card .botao {
-    display: inline-block;
-    margin: 5px 5px 5px 0;
-    text-align: center;
 }
