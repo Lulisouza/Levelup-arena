@@ -1,0 +1,238 @@
+/* ==========================================================================
+   EXTRAS | páginas "Tipos de eventos" e "Contrato do torneio"
+   Carregue DEPOIS do style.css. Usa as mesmas variáveis (:root) dele.
+   ========================================================================== */
+
+/* SEÇÕES DE PÁGINA */
+.secao-pagina {
+    margin-bottom: 60px;
+}
+
+.secao-pagina > h2 {
+    color: var(--laranja);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.secao-pagina > p {
+    color: #cccccc;
+    max-width: 760px;
+    margin-bottom: 25px;
+}
+
+/* BOTÕES EXTRAS */
+.botao--auto {
+    display: inline-block;
+    width: auto;
+    padding: 12px 24px;
+}
+
+.botao--contorno {
+    background: transparent;
+    color: var(--branco);
+    border: 2px solid var(--branco);
+}
+
+.botao--contorno:hover {
+    background: var(--branco);
+    color: var(--preto);
+}
+
+.linha-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.linha-botoes .botao {
+    margin-top: 0;
+}
+
+/* CARDS DE TIPOS DE EVENTO */
+.planos--quatro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.meta {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.card-body .preco {
+    color: var(--laranja);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.preco small {
+    display: block;
+    color: #cccccc;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* TABELA DE VALORES */
+.tabela-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.tabela {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+.tabela th {
+    background: var(--cinza);
+    color: var(--laranja);
+    font-family: var(--fonte-titulo);
+}
+
+.tabela tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabela td:last-child {
+    color: var(--laranja);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* AVISO */
+.aviso {
+    background: var(--cinza);
+    border-left: 4px solid var(--laranja);
+    border-radius: 8px;
+    padding: 18px 20px;
+    color: #dddddd;
+    font-size: 15px;
+}
+
+/* RESUMO DO CONTRATO */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.resumo__item {
+    background: var(--cinza);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.resumo__item h3 {
+    color: var(--laranja);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.resumo__item p {
+    color: #cccccc;
+    font-size: 15px;
+}
+
+/* TEXTO DO CONTRATO */
+.contrato {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--cinza);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.contrato h2 {
+    color: var(--laranja);
+    font-size: 22px;
+    margin: 30px 0 10px;
+}
+
+.contrato h2:first-child {
+    margin-top: 0;
+}
+
+.contrato p,
+.contrato li {
+    color: #dddddd;
+    margin-bottom: 10px;
+}
+
+.contrato ul {
+    padding-left: 22px;
+}
+
+.assinaturas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 55px;
+}
+
+.assinatura {
+    border-top: 1px solid var(--branco);
+    padding-top: 8px;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .planos--quatro {
+        grid-template-columns: 1fr;
+    }
+
+    .assinaturas {
+        grid-template-columns: 1fr;
+    }
+
+    .contrato {
+        padding: 22px;
+    }
+}
+
+/* IMPRESSÃO / SALVAR EM PDF */
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .header,
+    .linha-botoes,
+    .nao-imprimir {
+        display: none;
+    }
+
+    .contrato {
+        background: #ffffff;
+        border: 0;
+        padding: 0;
+    }
+
+    .contrato * {
+        color: #000000 !important;
+    }
+
+    .assinatura {
+        border-color: #000000;
+    }
+}
