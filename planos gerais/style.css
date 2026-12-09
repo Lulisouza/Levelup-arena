@@ -1,0 +1,295 @@
+
+/* FONTES */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+/* VARIÁVEIS */
+:root {
+    --preto: #000000;
+    --laranja: #ff6a00;
+    --branco: #ffffff;
+    --cinza: #111111;
+    --borda: #333333;
+
+    --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
+    --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: var(--laranja);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* CABEÇALHO */
+.header {
+    width: 100%;
+    min-height: 90px;
+    background: var(--cinza);
+    border-bottom: 2px solid var(--laranja);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+/* LOGO */
+.logo {
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--branco);
+    transition: 0.3s;
+}
+
+.logo:hover {
+    color: var(--laranja);
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--branco);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .ativo {
+    color: var(--laranja);
+}
+
+/* CONTAINER */
+.container {
+    width: min(100% - 2rem, 1200px);
+    margin: 40px auto;
+}
+
+/* INTRODUÇÃO */
+.intro {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px 15px;
+}
+
+.intro h1 {
+    color: var(--laranja);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #cccccc;
+    font-size: 17px;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* ÁREA DOS PLANOS */
+
+.planos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* CARDS */
+.card {
+    display: flex;
+    flex-direction: column;
+
+    background: var(--cinza);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--laranja);
+    transform: translateY(-6px);
+}
+
+/* IMAGENS */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #222222;
+}
+
+/* CONTEÚDO */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 25px;
+    gap: 12px;
+}
+
+.card-body h2 {
+    color: var(--laranja);
+    font-size: 26px;
+}
+
+.card-body p {
+    color: #cccccc;
+    font-size: 15px;
+}
+
+.card-body h3 {
+    color: var(--branco);
+    font-size: 19px;
+    margin-top: 10px;
+}
+
+.card-body ul {
+    padding-left: 22px;
+    color: #dddddd;
+}
+
+.card-body li {
+    margin-bottom: 7px;
+}
+
+/* BOTÕES */
+.botao {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+
+    background: var(--laranja);
+    color: var(--preto);
+
+    font-weight: 600;
+    text-align: center;
+    border-radius: 8px;
+
+    margin-top: 8px;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: var(--branco);
+    transform: scale(1.03);
+}
+
+/* BOTÕES NO FINAL DO CARD */
+.card-body .botao:first-of-type {
+    margin-top: auto;
+}
+
+/* PREÇOS */
+.preco {
+    color: var(--laranja);
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+
+    .planos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .intro h1 {
+        font-size: 36px;
+    }
+
+}
+
+/* CELULARES */
+@media (max-width: 650px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+
+    .planos {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .card-body h2 {
+        font-size: 23px;
+    }
+
+}
