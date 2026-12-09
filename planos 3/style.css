@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+:root {
+  --preto: #000000;
+  --laranja: #ff6a00;
+  --branco: #ffffff;
+
+  --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
+  --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.UP {
+    color: #ff6a00;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--branco);
+  color: var(--branco);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.1;
+}
+
+a {
+  color: var(--laranja);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--laranja);
+  color: var(--preto);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.botao:hover {
+  opacity: 0.85;
+}
+
+
+/* CSS ESPECÍFICO DA PÁGINA CAMPEONATOS */
+
+.PAICAMP {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+
+  width: min(100% - 2rem, 1100px);
+  margin: 40px auto;
+  padding: 20px;
+
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 8px;
+}
+
+.DatacampDESC {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  padding: 10px;
+  min-width: 150px;
+}
+
+.DatacampDESC h2 {
+  color: var(--laranja);
+  font-size: 1.5rem;
+}
+
+.DatacampDESC p {
+  font-family: var(--fonte-texto);
+  color: var(--branco);
+}
+
+.CampDESC {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  flex: 1;
+  padding: 10px;
+}
+
+.CampDESC h2 {
+  color: var(--branco);
+  font-size: 1.8rem;
+}
+
+.CampDESC p {
+  font-family: var(--fonte-texto);
+  color: var(--branco);
+  line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+  .PAICOPA {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .DataCOPAROTAZ,
+  .CopaDESC {
+    width: 100%;
+  }
+}
+
+/* LOGO */
+.logo {
+    margin-top: 30px;
+    margin-left: -50px;
+    margin-bottom: 40px;
+}
+
+/* Titulo CAMP*/
+#titulocamps {
+    margin-top: 40px;
+}
+
+.cabecalho {
+    width: 100%;
+    background: #111111;
+    padding: 30px 0;
+}
+
+.titulo-campeonatos {
+    margin-bottom: 15px;
+}
+
+#PROXCAMP {
+    margin-top: 30px;
+    color: #000000;
+}
+
+.comoparticipar {
+  background-color: #CBC3E3;
+}
+
+/* COMO PARTICIPAR */
+
+.comoparticipar {
+    background-color: #CBC3E3;
+    padding: 40px 0;
+}
+
+.sisiu {
+    color: #000000;
+    padding: 20px 40px;
+}
+
+#sisiudesc {
+    color: #333333;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.etapas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 20px 40px;
+}
+
+.etapa {
+    border-top: 4px solid #A83D70;
+    padding-top: 20px;
+}
+
+.etapa span {
+    display: block;
+    color: #A83D70;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.etapa h2 {
+    color: #171323;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.etapa p {
+    color: #696477;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .etapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .etapas {
+        grid-template-columns: 1fr;
+    }
+}
+
+.regrasss {
+  background-color: #696477;
+}
