@@ -1,16 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;600&display=swap");
 
 :root {
-  --preto: #000000;
-  --laranja: #ff6a00;
-  --branco: #ffffff;
+    --preto: #000000;
+    --laranja: #ff6a00;
+    --branco: #ffffff;
+    --cinza: #111111;
+    --borda: #333333;
 
-  --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
-  --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+    --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
+    --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
 }
 
 .UP {
-    color: #ff6a00;
+  color: var(--laranja);
 }
 
 * {
@@ -20,7 +22,7 @@
 
 body {
   background: var(--branco);
-  color: var(--branco);
+  color: #111111;
   font-family: var(--fonte-texto);
   line-height: 1.6;
 }
@@ -31,7 +33,8 @@ h1, h2, h3, h4 {
 }
 
 a {
-  color: var(--laranja);
+    text-decoration: none;
+    color: var(--laranja);
 }
 
 img {
@@ -58,8 +61,72 @@ img {
   opacity: 0.85;
 }
 
+/* CABEÇALHO E NAVEGAÇÃO */
+.cabecalho {
+  width: 100%;
+  background: #111111;
+  color: var(--branco);
+  padding: 24px 0 40px;
+}
 
-/* CSS ESPECÍFICO DA PÁGINA CAMPEONATOS */
+.cabecalho nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--branco);
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.cabecalho ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cabecalho ul a {
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.cabecalho ul a.ativo {
+  color: var(--laranja);
+  font-weight: 600;
+}
+
+.cabecalho ul a.botao {
+  color: var(--preto);
+}
+
+#titulocamps {
+  margin-top: 36px;
+}
+
+.titulo-campeonatos {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.subtitulo-header {
+  max-width: 650px;
+  color: #dddddd;
+}
+
+/* DETALHES DO PLANO */
+#PROXCAMP {
+  padding: 48px 0;
+  color: #000000;
+}
 
 .PAICAMP {
   display: flex;
@@ -67,8 +134,7 @@ img {
   align-items: flex-start;
   gap: 20px;
 
-  width: min(100% - 2rem, 1100px);
-  margin: 40px auto;
+  margin: 24px 0;
   padding: 20px;
 
   background: #111111;
@@ -81,9 +147,8 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-
   padding: 10px;
-  min-width: 150px;
+  min-width: 170px;
 }
 
 .DatacampDESC h2 {
@@ -92,7 +157,6 @@ img {
 }
 
 .DatacampDESC p {
-  font-family: var(--fonte-texto);
   color: var(--branco);
 }
 
@@ -101,7 +165,6 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-
   flex: 1;
   padding: 10px;
 }
@@ -112,123 +175,170 @@ img {
 }
 
 .CampDESC p {
-  font-family: var(--fonte-texto);
   color: var(--branco);
   line-height: 1.6;
 }
 
-/* RESPONSIVIDADE */
-
 @media (max-width: 600px) {
-  .PAICOPA {
+  .PAICAMP {
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
-  .DataCOPAROTAZ,
-  .CopaDESC {
+  .DatacampDESC,
+  .CampDESC {
     width: 100%;
   }
+}
+
+/* COMO PARTICIPAR */
+.comoparticipar {
+  background-color: #CBC3E3;
+  padding: 48px 0;
+}
+
+.sisiu {
+  color: #000000;
+  padding: 0 40px 20px;
+}
+
+#sisiudesc {
+  color: #333333;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+  max-width: 1400px;
+  margin: 20px auto 0;
+  padding: 0 40px;
+}
+
+.etapa {
+  border-top: 4px solid #A83D70;
+  padding-top: 20px;
+}
+
+.etapa span {
+  display: block;
+  color: #A83D70;
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.etapa h2 {
+  color: #171323;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.etapa p {
+  color: #696477;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .etapas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .etapas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* REGRAS */
+.regrasss {
+  background-color: #696477;
+  color: var(--branco);
+  padding: 48px 0;
+}
+
+.regrasss ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* RESUMO */
+section:not(#PROXCAMP):not(.comoparticipar):not(.regrasss) {
+  padding: 48px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #dddddd;
+}
+
+/* BANNER CTA INFERIOR */
+body > div:last-of-type {
+  background: #111111;
+  color: var(--branco);
+  text-align: center;
+  padding: 48px 0;
+}
+
+body > div:last-of-type h2 {
+  margin-bottom: 20px;
+}
+
+/* CABEÇALHO */
+.header {
+    width: 100%;
+    min-height: 90px;
+    background: var(--cinza);
+    border-bottom: 2px solid var(--laranja);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
 }
 
 /* LOGO */
 .logo {
-    margin-top: 30px;
-    margin-left: -50px;
-    margin-bottom: 40px;
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--branco);
+    transition: 0.3s;
 }
 
-/* Titulo CAMP*/
-#titulocamps {
-    margin-top: 40px;
+.logo:hover {
+    color: var(--laranja);
 }
 
-.cabecalho {
-    width: 100%;
-    background: #111111;
-    padding: 30px 0;
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
-.titulo-campeonatos {
-    margin-bottom: 15px;
+.menu a {
+    color: var(--branco);
+    font-weight: 600;
+    transition: 0.3s;
 }
 
-#PROXCAMP {
-    margin-top: 30px;
-    color: #000000;
-}
-
-.comoparticipar {
-  background-color: #CBC3E3;
-}
-
-/* COMO PARTICIPAR */
-
-.comoparticipar {
-    background-color: #CBC3E3;
-    padding: 40px 0;
-}
-
-.sisiu {
-    color: #000000;
-    padding: 20px 40px;
-}
-
-#sisiudesc {
-    color: #333333;
-    margin-top: 10px;
-    font-size: 18px;
-}
-
-.etapas {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 35px;
-
-    max-width: 1400px;
-    margin: 20px auto;
-    padding: 20px 40px;
-}
-
-.etapa {
-    border-top: 4px solid #A83D70;
-    padding-top: 20px;
-}
-
-.etapa span {
-    display: block;
-    color: #A83D70;
-    font-weight: bold;
-    font-size: 20px;
-    margin-bottom: 8px;
-}
-
-.etapa h2 {
-    color: #171323;
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-.etapa p {
-    color: #696477;
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 800px) {
-    .etapas {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
-    .etapas {
-        grid-template-columns: 1fr;
-    }
-}
-
-.regrasss {
-  background-color: #696477;
+.menu a:hover,
+.menu .ativo {
+    color: var(--laranja);
 }
