@@ -256,7 +256,7 @@ footer {
     background-color: var(--cinza);
     border-top: 1px solid var(--borda);
     color: var(--texto-secundario);
-    text-align: center;
+    text-align: left;
 }
 
 /* RESPONSIVIDADE */
