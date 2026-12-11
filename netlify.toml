@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# The homepage lives in the "início" folder; send visitors of the root URL there.
+[[redirects]]
+  from = "/"
+  to = "/in%C3%ADcio/"
+  status = 302
